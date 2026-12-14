@@ -1,1 +1,0 @@
-# medistock_frontend
