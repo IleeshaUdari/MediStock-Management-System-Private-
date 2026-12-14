@@ -300,5 +300,5 @@ Future upgrades:
 
 # 👨‍💻 Developed By
 
- Full-Stack Medical Inventory Management System — Contributed by <a href="https://github.com/IleeshaUdari"><strong>M.G.Ileesha Udari Sasmitha</strong></a>
+ Full-Stack Medical Inventory Management System — Contributed by <a href="https://github.com/Quantara-AI-Solutions"><strong>M.G.Ileesha Udari Sasmitha</strong></a>
 ````[cite: 17]
