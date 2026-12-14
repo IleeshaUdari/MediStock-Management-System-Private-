@@ -1,0 +1,40 @@
+<div class="flex items-center justify-between max-w-2xl mx-auto mb-8 sm:mb-10">
+
+  <ng-container *ngFor="let s of steps; let i = index; let last = last">
+
+    <div class="flex flex-col items-center gap-2 min-w-[64px]">
+
+      <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold transition-colors"
+        [ngClass]="{
+          'bg-blue-700 text-white': stateFor(i) === 'current',
+          'bg-emerald-500 text-white': stateFor(i) === 'done',
+          'bg-gray-100 text-gray-400 border border-gray-200': stateFor(i) === 'upcoming'
+        }">
+
+        <mat-icon *ngIf="stateFor(i) === 'done'" class="!text-[18px]">check</mat-icon>
+
+        <span *ngIf="stateFor(i) !== 'done'">{{ i + 1 }}</span>
+
+      </div>
+
+      <span class="text-xs font-medium whitespace-nowrap"
+        [ngClass]="{
+          'text-blue-700': stateFor(i) === 'current',
+          'text-emerald-600': stateFor(i) === 'done',
+          'text-gray-400': stateFor(i) === 'upcoming'
+        }">
+
+        {{ s.label }}
+
+      </span>
+
+    </div>
+
+    <div *ngIf="!last" class="flex-1 h-0.5 mx-2 -mt-5 rounded-full transition-colors" [ngClass]="stateFor(i) === 'done' ? 'bg-emerald-500' : 'bg-gray-200'">
+
+    </div>
+
+  </ng-container>
+
+</div>
+

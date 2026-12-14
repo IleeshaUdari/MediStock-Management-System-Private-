@@ -1,0 +1,133 @@
+<div class="min-h-screen bg-slate-50">
+
+  <div class="mx-auto max-w-7xl px-6 py-10 lg:px-16">
+
+    <header class="mb-6">
+
+      <h1 class="text-2xl font-bold text-slate-900">Shopping Cart</h1>
+
+      <p class="mt-1 text-sm text-slate-500">Review your selected items before proceeding to checkout.</p>
+
+    </header>
+
+    <div *ngIf="cart.loading()" class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-20 text-center">
+
+      <mat-icon class="!text-4xl text-slate-300 animate-pulse">hourglass_empty</mat-icon>
+      <p class="mt-4 text-sm font-medium text-slate-500">Loading your cart…</p>
+
+    </div>
+
+    <div *ngIf="cart.error() && !cart.loading()" class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      {{ cart.error() }}
+    </div>
+
+    <div *ngIf="!cart.loading() && cart.items().length === 0" class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-20 text-center">
+
+      <mat-icon class="!text-5xl text-slate-200">shopping_cart</mat-icon>
+
+      <p class="mt-4 text-sm font-medium text-slate-700">Your cart is empty</p>
+      <p class="mt-1 text-sm text-slate-400">Items you add to your cart will show up here.</p>
+
+      <button mat-flat-button color="primary" class="!mt-6 !rounded-lg !px-5" routerLink="/home">
+        Browse Products
+      </button>
+
+    </div>
+
+    <div *ngIf="!cart.loading() && cart.items().length > 0" class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+      <div class="lg:col-span-2">
+
+        <div class="rounded-2xl border border-slate-200 bg-white">
+
+          <div class="hidden items-center justify-between border-b border-slate-100 px-5 py-3 text-xs font-semibold uppercase tracking-wide text-slate-400 sm:flex">
+
+            <span>Product Details</span>
+
+            <span class="mr-6">Quantity</span>
+
+            <span>Subtotal</span>
+
+          </div>
+
+          <div class="px-5">
+
+            <app-cart-product-card *ngFor="let item of cart.pagedItems(); trackBy: trackById" [item]="item" [lineSubtotal]="cart.lineSubtotal(item)" [busy]="cart.isMutating(item.id)" (increment)="onIncrement($event)" (decrement)="onDecrement($event)" (quantityChange)="onQuantityChange($event)" (remove)="onRemove($event)" />
+
+          </div>
+
+          <div class="overflow-hidden rounded-b-2xl border-t border-slate-100">
+
+            <app-pagination [page]="cart.page()" [pageSize]="cart.pageSize" [itemCount]="cart.pagedItems().length" [totalItems]="cart.items().length" label="cart items" (pageChange)="onPageChange($event)" />
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <div class="sticky top-6 rounded-2xl border border-slate-200 bg-white p-5">
+
+          <h2 class="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-900">
+
+            <mat-icon class="!text-[18px] text-blue-700">receipt_long</mat-icon>
+            Order Summary
+
+          </h2>
+
+          <div class="space-y-3 text-sm">
+
+            <div class="flex items-center justify-between text-slate-500">
+              <span>Subtotal ({{ cart.summary().itemCount }} items)</span>
+              <span class="font-medium text-slate-800">LKR {{ cart.summary().subtotal.toFixed(2) }}</span>
+            </div>
+
+            <div class="flex items-center justify-between text-slate-500">
+              <span class="flex items-center gap-1">
+                Delivery Fee
+                <mat-icon class="!text-[14px] text-slate-300" matTooltip="Standard delivery">info</mat-icon>
+              </span>
+              <span class="font-medium text-slate-800">LKR {{ cart.summary().deliveryFee.toFixed(2) }}</span>
+            </div>
+
+            <div class="flex items-center justify-between text-slate-500">
+              <span>Estimated Tax</span>
+              <span class="font-medium text-slate-800">LKR {{ cart.summary().estimatedTax.toFixed(2) }}</span>
+            </div>
+
+          </div>
+
+          <div class="my-4 border-t border-slate-100"></div>
+
+          <div class="mb-4 flex items-end justify-between">
+
+            <div>
+              <p class="text-base font-bold text-slate-900">Total</p>
+              <p class="text-[11px] text-slate-400">USD (Includes Tax)</p>
+            </div>
+
+            <span class="text-xl font-bold text-blue-700">LKR {{ cart.summary().total.toFixed(2) }}</span>
+
+          </div>
+
+          <button mat-flat-button color="primary" class="!h-11 !w-full !rounded-lg !text-sm !font-medium" (click)="proceedToCheckout()">
+            <mat-icon class="!mr-1 !text-[18px]">arrow_forward</mat-icon>
+            Proceed to Checkout
+          </button>
+
+          <div class="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400">
+            <mat-icon class="!text-[15px]">verified_user</mat-icon>
+            Enterprise Grade Security
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

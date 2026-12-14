@@ -1,0 +1,16 @@
+.upload-dropzone {
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(59, 130, 246, 0.04);
+  }
+
+}
+
+.img-overlay {
+  transition: opacity 0.15s ease;
+}
+
+:host ::ng-deep .mat-mdc-form-field {
+  width: 100%;
+}

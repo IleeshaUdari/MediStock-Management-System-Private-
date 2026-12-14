@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-icon {
+  vertical-align: middle;
+}

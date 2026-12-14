@@ -1,0 +1,48 @@
+services:
+
+  postgres:
+
+    image: postgres:16
+    container_name: medistock-postgres
+    restart: always
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+
+    ports:
+
+      - "5431:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+    networks:
+      - medistock-network
+
+  redis:
+
+    image: redis:7-alpine
+    container_name: medistock-redis
+    restart: always
+
+    ports:
+
+      - "6378:6379"
+
+    volumes:
+      - redis_data:/data
+
+    networks:
+      - medistock-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  medistock-network:

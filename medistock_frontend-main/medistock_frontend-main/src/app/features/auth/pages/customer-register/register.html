@@ -1,0 +1,212 @@
+<div class="min-h-screen flex flex-col items-center justify-center bg-slate-50 py-12 px-7">
+
+    <div class="w-14 h-14 rounded-xl bg-blue-700 flex items-center justify-center shadow-lg">
+
+        <mat-icon class="text-white">local_pharmacy</mat-icon>
+
+    </div>
+
+    <h1 class="mt-5 text-4xl font-bold text-blue-800">Create Customer Account</h1>
+
+    <p class="text-gray-500 mt-2 text-center">Join MediStock to streamline your pharmaceutical logistics and inventory.</p>
+
+    <mat-card class="mt-8 w-full max-w-4xl rounded-3xl shadow-xl bg-white py-5 px-6">
+
+        <mat-card-content class="p-8">
+
+            <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+                <div class="grid md:grid-cols-2 gap-4">
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>First Name</mat-label>
+
+                        <input matInput formControlName="firstName">
+
+                        <mat-icon matSuffix>person_outline</mat-icon>
+
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Last Name</mat-label>
+
+                        <input matInput formControlName="lastName">
+
+                        <mat-icon matSuffix>person_outline</mat-icon>
+
+                    </mat-form-field>
+
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 mt-2">
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>National Identity Card No.</mat-label>
+
+                        <input matInput type="email" formControlName="nic">
+
+                        <mat-icon matSuffix>badge</mat-icon>
+
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Date of Birth</mat-label>
+
+                        <input matInput [matDatepicker]="dobPicker" formControlName="dob">
+
+                        <mat-datepicker-toggle matIconSuffix [for]="dobPicker" class="-ml-4"></mat-datepicker-toggle>
+
+                        <mat-datepicker #dobPicker></mat-datepicker>
+                    </mat-form-field>
+
+
+                </div>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Email Address</mat-label>
+
+                    <input matInput formControlName="email">
+
+                    <mat-icon matSuffix>mail_outline</mat-icon>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Phone Number</mat-label>
+
+                    <input matInput formControlName="phone">
+
+                    <mat-icon matSuffix>call</mat-icon>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full mt-2">
+
+                    <mat-label>Password</mat-label>
+
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" name="password" />
+
+                    <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+
+                        <mat-icon class="-ml-5">
+
+                            {{ hidePassword ? 'visibility_off' : 'visibility' }}
+
+                        </mat-icon>
+
+                    </button>
+
+                </mat-form-field>
+
+                <p class="text-xs text-gray-500 mb-4">Use at least 8 characters with a mix of letters and numbers.</p>
+
+                <mat-form-field appearance="outline" class="w-full">
+
+                    <mat-label>Confirm Password</mat-label>
+
+                    <input matInput [type]="hideConfirmPassword ? 'password':'text'" formControlName="confirmPassword">
+
+                    <button mat-icon-button matSuffix type="button" (click)="hideConfirmPassword=!hideConfirmPassword">
+
+                        <mat-icon class="-ml-5">
+
+                            {{hideConfirmPassword?'visibility_off':'visibility'}}
+
+                        </mat-icon>
+
+                    </button>
+
+                    <mat-error>
+
+                        Passwords do not match.
+
+                    </mat-error>
+
+                </mat-form-field>
+
+                <mat-checkbox class="mt-2" formControlName="agreeToTerms">
+
+                    I agree to the
+
+                    <a routerLink="/terms-and-conditions" class="text-blue-700">Terms & Conditions</a> and <a routerLink="/privacy-policy"
+                        class="text-blue-700">Privacy Policy</a>
+
+                </mat-checkbox>
+
+                <p *ngIf="authState.error() as err"
+                    class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                    {{ err.message }}
+                </p>
+
+                <button mat-flat-button color="primary" class="w-full h-12 mt-6 rounded-xl" type="submit" [disabled]="authState.loading()">
+
+                    Create Account
+
+                    <mat-icon>
+
+                        arrow_forward
+
+                    </mat-icon>
+
+                </button>
+
+                <div class="flex items-center my-8">
+
+                    <div class="flex-1 border-t"></div>
+
+                    <span class="mx-3 text-xs text-gray-400">
+
+                        OR REGISTER WITH
+
+                    </span>
+
+                    <div class="flex-1 border-t"></div>
+
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+
+                    <button mat-stroked-button (click)="registerWithGoogle()">
+
+                      <i class="fa-brands fa-google"></i>
+
+                        Google
+
+                    </button>
+
+                    <button mat-stroked-button>
+
+                        <mat-icon>
+
+                            facebook
+
+                        </mat-icon>
+
+                        Facebook
+
+                    </button>
+
+                </div>
+
+                <div class="text-center mt-8 text-sm">
+
+                    Already have an account?
+
+                    <a routerLink="/register/account-select" class="cursor-pointer text-blue-700 font-semibold">Sign
+                        Up</a>
+
+                </div>
+
+            </form>
+
+        </mat-card-content>
+
+    </mat-card>
+
+</div>

@@ -1,0 +1,84 @@
+<div class="max-w-lg mx-auto px-4 sm:px-6 py-10 sm:py-16" *ngIf="order() as o">
+
+  <mat-card class="!rounded-2xl !shadow-sm !border !border-gray-100 !overflow-hidden !p-0">
+
+    <div class="bg-emerald-50 flex flex-col items-center text-center px-6 py-8">
+
+      <div class="w-14 h-14 rounded-full bg-emerald-500 flex items-center justify-center mb-4">
+        <mat-icon class="!text-[28px] text-white">check</mat-icon>
+      </div>
+
+      <h1 class="text-xl font-semibold text-gray-900">Order Confirmed</h1>
+
+      <p class="text-sm text-gray-500 mt-1 max-w-[320px]">
+        Your order has been successfully placed and sent to the pharmacy for processing.
+      </p>
+
+    </div>
+
+    <div class="px-6 py-6">
+
+      <h2 class="text-sm font-semibold text-gray-900 mb-4">Order Summary</h2>
+
+      <div class="grid grid-cols-2 gap-y-4 text-sm">
+
+        <div>
+          <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Order Number</p>
+          <p class="font-medium text-gray-900">{{ o.orderNumber }}</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Order Date</p>
+          <p class="font-medium text-gray-900">{{ o.orderDate }}</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Payment Method</p>
+          <p class="font-medium text-gray-900 flex items-center gap-1">
+            <mat-icon class="!text-[16px] text-gray-400">
+              {{ o.paymentMethod === PaymentMethod.ONLINE ? 'credit_card' : 'payments' }}
+            </mat-icon>
+            {{ o.paymentMethod === PaymentMethod.ONLINE ? 'Online Payment' : 'Cash on Delivery' }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Total Amount</p>
+          <p class="font-semibold text-blue-700">${{ o.totals.total.toFixed(2) }}</p>
+        </div>
+
+      </div>
+
+      <div class="mt-5 flex items-start gap-2 rounded-xl bg-blue-50 text-blue-800 text-xs px-4 py-3">
+        <mat-icon class="!text-[16px] mt-0.5">info</mat-icon>
+        <p>
+          <span class="font-medium">What happens next?</span>
+          You will receive an email confirmation shortly. Our team is preparing your items and will notify you once they are out for delivery.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mt-6">
+
+        <button mat-flat-button color="primary" (click)="viewInvoice()">
+          <mat-icon class="!text-[18px] !mr-1">receipt_long</mat-icon>
+          View Invoice
+        </button>
+
+        <button mat-stroked-button (click)="downloadInvoice()">
+          <mat-icon class="!text-[18px] !mr-1">download</mat-icon>
+          Download Invoice
+        </button>
+
+        <button mat-button (click)="continueShopping()">
+          Continue Shopping
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="h-1 bg-gradient-to-r from-blue-600 to-emerald-500"></div>
+
+  </mat-card>
+
+</div>

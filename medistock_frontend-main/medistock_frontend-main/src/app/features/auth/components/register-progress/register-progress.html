@@ -1,0 +1,17 @@
+<div class="mb-6 sm:mb-8">
+
+  <div class="flex items-center justify-between text-xs sm:text-sm font-medium mb-2 sm:mb-3">
+
+    <span class="text-slate-500">Step {{ step }} of {{ totalSteps }}</span>
+
+    <span class="text-blue-700">{{ label }}</span>
+
+  </div>
+
+  <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+
+    <div class="h-full rounded-full bg-blue-700 transition-all duration-300 ease-out" [style.width.%]="percent"></div>
+  
+  </div>
+
+</div>

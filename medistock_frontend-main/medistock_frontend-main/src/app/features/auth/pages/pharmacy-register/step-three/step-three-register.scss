@@ -1,0 +1,103 @@
+:host{
+
+    display:block;
+
+    min-height:100vh;
+
+    background:#f8fafc;
+
+}
+
+mat-card{
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+mat-card-content{
+
+    padding:2rem !important;
+
+}
+
+mat-card-actions{
+
+    padding:1.5rem 2rem !important;
+
+}
+
+mat-form-field{
+
+    width:100%;
+
+}
+
+mat-progress-bar{
+
+    height:8px;
+
+    border-radius:999px;
+
+}
+
+.location-preview{
+
+    min-height:380px;
+
+    border:2px dashed #cbd5e1;
+
+    border-radius:16px;
+
+    background:#f8fbff;
+
+}
+
+.location-preview mat-icon{
+
+    font-size:64px;
+
+    width:64px;
+
+    height:64px;
+
+    color: white;
+
+}
+
+button{
+
+    min-width:150px;
+
+}
+
+@media(max-width:768px){
+
+    .location-grid{
+
+        grid-template-columns:1fr !important;
+
+    }
+
+    mat-card{
+
+        margin:1rem;
+
+    }
+
+    mat-card-actions{
+
+        flex-direction:column-reverse;
+
+        gap:1rem;
+
+    }
+
+    button{
+
+        width:100%;
+
+    }
+
+}

@@ -1,0 +1,27 @@
+<div class="bg-white rounded-xl border border-gray-200 p-5 flex items-center gap-4">
+
+  <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" [ngClass]="toneClasses.bg">
+
+    <mat-icon [ngClass]="toneClasses.fg">{{ icon }}</mat-icon>
+
+  </div>
+
+  <div class="min-w-0">
+
+    <p class="text-sm text-gray-500">{{ label }}</p>
+
+    <div class="flex items-baseline gap-1">
+
+      <p class="text-2xl font-semibold text-gray-900" *ngIf="!loading">
+
+        {{ value | number }}<span *ngIf="approximate">+</span>
+
+      </p>
+
+      <div *ngIf="loading" class="h-7 w-16 rounded bg-gray-100 animate-pulse mt-1"></div>
+
+    </div>
+
+  </div>
+  
+</div>

@@ -1,0 +1,210 @@
+<div class="max-w-[1400px] mx-auto">
+
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+
+    <div>
+
+      <h1 class="text-2xl font-semibold text-gray-900">Order Management</h1>
+
+      <p class="text-sm text-gray-500 mt-0.5">Review and process recent pharmacy orders.</p>
+
+    </div>
+
+    <div class="flex items-center gap-3 self-start sm:self-auto">
+
+      <button mat-stroked-button class="!h-11 !px-4" (click)="onExport()">
+        <mat-icon class="!text-[18px] !mr-1">download</mat-icon>
+        Export
+      </button>
+
+      <button mat-flat-button color="primary" class="!h-11 !px-5" (click)="onNewEntry()">
+        <mat-icon class="!text-[18px] !mr-1">add</mat-icon>
+        New Entry
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+
+    <div class="bg-white rounded-xl border border-gray-200 p-5">
+      <div class="flex items-start justify-between">
+        <p class="text-sm text-gray-500">Total Orders</p>
+        <mat-icon class="!text-[18px] text-gray-300">receipt_long</mat-icon>
+      </div>
+      <p class="text-2xl font-semibold text-gray-900 mt-1">{{ orderManagement.stats().totalOrders | number }}</p>
+    </div>
+
+    <div class="bg-white rounded-xl border border-gray-200 p-5">
+      <div class="flex items-start justify-between">
+        <p class="text-sm text-gray-500">Pending Review</p>
+        <mat-icon class="!text-[18px] text-gray-300">hourglass_empty</mat-icon>
+      </div>
+      <p class="text-2xl font-semibold text-gray-900 mt-1">{{ orderManagement.stats().pendingFulfillment }}</p>
+      <p class="text-xs text-red-600 font-medium mt-1" *ngIf="orderManagement.stats().pendingFulfillment > 0">Action required</p>
+    </div>
+
+    <div class="bg-white rounded-xl border border-gray-200 p-5">
+      <div class="flex items-start justify-between">
+        <p class="text-sm text-gray-500">Ready for Pickup</p>
+        <mat-icon class="!text-[18px] text-gray-300">storefront</mat-icon>
+      </div>
+      <p class="text-2xl font-semibold text-gray-900 mt-1">{{ orderManagement.stats().readyForPickup }}</p>
+      <p class="text-xs text-gray-400 font-medium mt-1">Waiting on patient</p>
+    </div>
+
+    <div class="bg-white rounded-xl border border-gray-200 p-5">
+      <div class="flex items-start justify-between">
+        <p class="text-sm text-gray-500">Revenue (Today)</p>
+        <mat-icon class="!text-[18px] text-gray-300">payments</mat-icon>
+      </div>
+      <p class="text-2xl font-semibold text-gray-900 mt-1">{{ orderManagement.stats().revenueToday | currency }}</p>
+    </div>
+
+  </div>
+
+  <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+
+    <div class="p-4 sm:p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+      <h2 class="text-base font-semibold text-gray-900">Recent Orders</h2>
+
+      <div class="flex items-center gap-3">
+
+        <mat-form-field appearance="outline" class="!mb-0 sm:!w-64">
+          <mat-icon matPrefix class="!text-gray-400 !mr-1 !text-[20px]">search</mat-icon>
+          <input matInput [formControl]="searchControl" placeholder="Search orders..." />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="!mb-0 !w-48">
+          <mat-label>Status</mat-label>
+          <mat-select [formControl]="statusControl">
+            <mat-option *ngFor="let opt of statusOptions" [value]="opt.value">{{ opt.label }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+      </div>
+
+    </div>
+
+    <div class="px-4 sm:px-5 py-2 border-b border-gray-100 flex items-center justify-end">
+      <button type="button" class="text-xs text-gray-400 hover:text-gray-600" (click)="clearFilters()">
+        Clear filters
+      </button>
+    </div>
+
+    <div *ngIf="orderManagement.loading()" class="py-16 flex flex-col items-center">
+      <div class="w-8 h-8 border-2 border-gray-200 border-t-blue-700 rounded-full animate-spin"></div>
+      <p class="text-sm text-gray-400 mt-3">Loading orders...</p>
+    </div>
+
+    <div *ngIf="!orderManagement.loading() && orderManagement.error() as err" class="py-16 flex flex-col items-center text-center px-6">
+      <mat-icon class="!text-3xl text-red-500 mb-2">error_outline</mat-icon>
+      <p class="text-sm text-gray-600">{{ err.message }}</p>
+      <button mat-stroked-button class="mt-4" (click)="orderManagement.refresh()">Try Again</button>
+    </div>
+
+    <div *ngIf="!orderManagement.loading() && !orderManagement.error() && orderManagement.filteredOrders().length === 0" class="py-16 flex flex-col items-center text-center px-6">
+      <mat-icon class="!text-3xl text-gray-300 mb-2">search_off</mat-icon>
+      <p class="text-sm text-gray-500">No orders match your filters.</p>
+    </div>
+
+    <div *ngIf="!orderManagement.loading() && !orderManagement.error() && orderManagement.filteredOrders().length > 0" class="overflow-x-auto">
+
+      <table class="w-full text-sm">
+
+        <thead>
+        <tr class="text-left text-xs text-gray-400 uppercase tracking-wide border-b border-gray-100">
+          <th class="px-5 py-3 font-medium">Order ID</th>
+          <th class="px-5 py-3 font-medium">Customer</th>
+          <th class="px-5 py-3 font-medium">Date</th>
+          <th class="px-5 py-3 font-medium">Items</th>
+          <th class="px-5 py-3 font-medium">Total</th>
+          <th class="px-5 py-3 font-medium">Payment</th>
+          <th class="px-5 py-3 font-medium">Status</th>
+          <th class="px-5 py-3 font-medium text-right">Actions</th>
+        </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-50">
+
+        <tr *ngFor="let order of orderManagement.pagedOrders(); trackBy: trackById" class="hover:bg-gray-50/60 transition-colors">
+
+          <td class="px-5 py-4 align-middle">
+            <a href="javascript:void(0)" class="text-blue-700 font-medium hover:underline" (click)="viewOrder(order)">
+              {{ order.orderNumber }}
+            </a>
+            <div *ngIf="order.requiresPrescriptionReview" class="flex items-center gap-1 text-amber-600 text-xs mt-0.5">
+              <mat-icon class="!text-[14px]">medication</mat-icon>
+              Prescription
+            </div>
+          </td>
+
+          <td class="px-5 py-4 align-middle">
+            <div class="flex items-center gap-2.5">
+              <app-user-avatar [name]="order.customerName" size="sm" />
+              <span class="text-gray-800 font-medium">{{ order.customerName }}</span>
+            </div>
+          </td>
+
+          <td class="px-5 py-4 align-middle text-gray-500">
+            {{ order.date | date: 'MMM d, y' }}<br />
+            <span class="text-xs text-gray-400">{{ order.date | date: 'h:mm a' }}</span>
+          </td>
+
+          <td class="px-5 py-4 align-middle text-gray-600">
+            {{ order.itemCount }} {{ order.itemCount === 1 ? 'item' : 'items' }}
+          </td>
+
+          <td class="px-5 py-4 align-middle text-gray-800 font-medium">
+            LKR {{ order.total}}
+          </td>
+
+          <td class="px-5 py-4 align-middle">
+              <span *ngIf="order.paymentStatus" class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
+                {{ paymentLabels[order.paymentStatus] }}
+              </span>
+          </td>
+
+          <td class="px-5 py-4 align-middle">
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium" [ngClass]="statusBadgeClass(order.status)">
+                {{ statusLabels[order.status] }}
+              </span>
+          </td>
+
+          <td class="px-5 py-4 align-middle">
+            <div class="flex items-center justify-end gap-1">
+
+              <button mat-icon-button class="!w-8 !h-8" matTooltip="View" (click)="viewOrder(order)">
+                <mat-icon class="!text-[18px] text-gray-500">visibility</mat-icon>
+              </button>
+
+              <button mat-icon-button class="!w-8 !h-8" matTooltip="Cancel order" *ngIf="canCancel(order)" (click)="confirmCancel(order)">
+                <mat-icon class="!text-[18px] text-red-500">cancel</mat-icon>
+              </button>
+
+            </div>
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <app-pagination
+      *ngIf="!orderManagement.loading() && !orderManagement.error() && orderManagement.filteredOrders().length > 0"
+      [page]="orderManagement.page()"
+      [pageSize]="orderManagement.pageSize"
+      [itemCount]="orderManagement.pagedOrders().length"
+      [totalItems]="orderManagement.totalItems()"
+      label="orders"
+      (pageChange)="onPageChange($event)"
+    />
+
+  </div>
+
+</div>

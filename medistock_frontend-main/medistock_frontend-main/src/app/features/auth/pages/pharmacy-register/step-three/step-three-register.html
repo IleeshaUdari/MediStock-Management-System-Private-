@@ -1,0 +1,259 @@
+<div class="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-10">
+
+    <mat-card class="w-full max-w-6xl rounded-2xl shadow-xl">
+
+        <mat-card-content class="p-8">
+
+            <app-register-progress [step]="3" [totalSteps]="4"  label="Pharmacy Details"></app-register-progress>
+
+            <div class="mb-10 mt-10">
+
+                <h1 class="text-4xl font-bold text-gray-900">Pharmacy Location Details</h1>
+
+                <p class="text-gray-500 mt-3">
+                    Provide the physical address of your primary pharmacy.
+                    This information helps customers locate your pharmacy and
+                    enables delivery and verification services.
+                </p>
+
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <form [formGroup]="locationForm" class="space-y-5">
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Address Line 1</mat-label>
+
+                        <mat-icon matPrefix>
+
+                            location_on
+
+                        </mat-icon>
+
+                        <input matInput formControlName="address1" placeholder="No. 123, Main Street">
+
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Address Line 2</mat-label>
+
+                        <input matInput formControlName="address2" placeholder="Apartment, Building (Optional)">
+
+                        <mat-icon matPrefix>
+
+                            location_on
+
+                        </mat-icon>
+
+                    </mat-form-field>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <mat-form-field appearance="outline">
+
+                            <mat-label>City</mat-label>
+
+                            <input matInput formControlName="city">
+
+                            <mat-icon matPrefix>
+
+                                location_city
+
+                            </mat-icon>
+
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+
+                            <mat-label>Postal Code</mat-label>
+
+                            <input matInput formControlName="postalCode">
+                             
+                            <mat-icon matPrefix>
+
+                                markunread_mailbox
+
+                            </mat-icon>
+
+
+                        </mat-form-field>
+
+                    </div>
+
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>District</mat-label>
+
+                        <mat-select formControlName="district">
+
+                            <mat-option value="Colombo">
+                                Colombo
+                            </mat-option>
+
+                            <mat-option value="Gampaha">
+                                Gampaha
+                            </mat-option>
+
+                            <mat-option value="Kalutara">
+                                Kalutara
+                            </mat-option>
+
+                            <mat-option value="Kandy">
+                                Kandy
+                            </mat-option>
+
+                            <mat-option value="Galle">
+                                Galle
+                            </mat-option>
+
+                        </mat-select>
+
+                        <mat-icon matPrefix>
+
+                            map
+
+                        </mat-icon>
+
+                    </mat-form-field>
+
+                    <div class="flex items-center gap-2 text-sm rounded-lg px-4 py-3" [class.bg-green-50]="markerPosition" [class.text-green-700]="markerPosition" [class.bg-amber-50]="!markerPosition"  [class.text-amber-700]="!markerPosition">
+                        
+                        <mat-icon class="!text-base">{{ markerPosition ? 'check_circle' : 'info' }}</mat-icon>
+
+                        <span *ngIf="markerPosition">
+                            Location set: {{ markerPosition.lat | number:'1.6-6' }}, {{ markerPosition.lng | number:'1.6-6' }}
+                        </span>
+
+                        <span *ngIf="!markerPosition">
+                            No location set yet -- use "Locate Me" or click on the map.
+                        </span>
+
+                    </div>
+
+                </form>
+
+                <div class="flex flex-col gap-6">
+
+                   
+                    <div class="location-preview flex flex-col p-4" *ngIf="mapsReady">
+
+                        <google-map height="320px"  width="100%"  [center]="center"  [zoom]="zoom" [options]="mapOptions"  (mapClick)="onMapClick($event)">
+                            
+                            <map-marker *ngIf="markerPosition"  [position]="markerPosition" [options]="{ draggable: true }" (mapDragend)="onMarkerDragEnd($event)"></map-marker>
+                        
+                        </google-map>
+
+                        <button mat-flat-button color="primary" class="mt-4 self-center" [disabled]="locating"  (click)="locateMe()" >
+                            
+                            
+
+                            {{ locating ? 'Locating...' : 'Locate Me' }}
+
+                        </button>
+
+                        <p class="text-gray-400 text-xs mt-2 text-center">
+                            Tip: click anywhere on the map or drag the pin to fine-tune the exact spot.
+                        </p>
+
+                    </div>
+
+                    <div class="location-preview flex flex-col items-center justify-center text-center p-8" *ngIf="!mapsReady">
+
+                        <div class="w-20 h-20 rounded-full bg-blue-700 flex items-center justify-center shadow-lg">
+
+                            <mat-icon class="text-white text-4xl">
+                                {{ mapsLoadError ? 'location_off' : 'location_on' }}
+                            </mat-icon>
+
+                        </div>
+
+                        <h3 class="mt-6 text-xl font-semibold">Map Preview</h3>
+
+                        <p class="text-gray-500 mt-3 max-w-sm">
+
+                            <ng-container *ngIf="!mapsLoadError">Loading the map...</ng-container>
+
+                            <ng-container *ngIf="mapsLoadError">
+
+                                The map couldn't be loaded right now. You can still fill in the
+                                address fields manually and continue.
+
+                            </ng-container>
+
+                        </p>
+
+                    </div>
+
+                    <mat-card appearance="outlined" class="rounded-xl">
+
+                        <mat-card-content>
+
+                            <div class="flex gap-4">
+
+                                <mat-icon color="primary">
+
+                                    info
+
+                                </mat-icon>
+
+
+                                <h4 class="font-semibold">Location Tips</h4>
+
+                                <ul class="text-sm text-gray-500 mt-2 space-y-2">
+
+                                    <li> • Enter your registered pharmacy address.</li>
+
+                                    <li> • Ensure the postal code is correct.</li>
+
+                                    <li>• Click "Locate Me" or the map itself to set the exact pin -- customers and delivery will use this for directions.</li>
+
+                                </ul>
+
+                            </div>
+
+                        </mat-card-content>
+
+                    </mat-card>
+
+                </div>
+
+            </div>
+
+        </mat-card-content>
+
+        <mat-divider></mat-divider>
+
+        <mat-card-actions class="flex flex-col sm:flex-row justify-between gap-4 px-8 py-6">
+
+            <button mat-stroked-button color="primary" class="h-12 min-w-[160px]" (click)="previousStep()">
+
+                <mat-icon>
+
+                    arrow_back
+
+                </mat-icon>
+
+                Back
+
+            </button>
+
+            <button mat-flat-button color="primary" class="h-12 min-w-[170px]" (click)="nextStep()">
+
+                Continue
+
+                <mat-icon>
+
+                    arrow_forward
+
+                </mat-icon>
+
+            </button>
+
+        </mat-card-actions>
+
+    </mat-card>
+
+</div>

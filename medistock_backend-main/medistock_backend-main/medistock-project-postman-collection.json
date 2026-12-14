@@ -1,0 +1,135 @@
+{
+  "info": {
+    "_postman_id": "e30c9c68-c025-4174-abb0-75c4159a87f0",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57179161",
+    "_collection_link": "https://go.postman.co/collection/57179161-e30c9c68-c025-4174-abb0-75c4159a87f0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": []
+    },
+    {
+      "name": "Users",
+      "item": []
+    },
+    {
+      "name": "Roles",
+      "item": []
+    },
+    {
+      "name": "Pharmacies",
+      "item": []
+    },
+    {
+      "name": "Pharmacy Documents",
+      "item": []
+    },
+    {
+      "name": "Pharmacy Operating Hours",
+      "item": []
+    },
+    {
+      "name": "Categories",
+      "item": []
+    },
+    {
+      "name": "Medicine Categories",
+      "item": []
+    },
+    {
+      "name": "Medicines",
+      "item": []
+    },
+    {
+      "name": "Medicine Images",
+      "item": []
+    },
+    {
+      "name": "Pharmacy Medicines",
+      "item": []
+    },
+    {
+      "name": "Inventory Transactions",
+      "item": []
+    },
+    {
+      "name": "Cart",
+      "item": []
+    },
+    {
+      "name": "Cart Items",
+      "item": []
+    },
+    {
+      "name": "Wishlist",
+      "item": []
+    },
+    {
+      "name": "Wishlist Items",
+      "item": []
+    },
+    {
+      "name": "Orders",
+      "item": []
+    },
+    {
+      "name": "Order Items",
+      "item": []
+    },
+    {
+      "name": "Payments",
+      "item": []
+    },
+    {
+      "name": "Payment Transactions",
+      "item": []
+    },
+    {
+      "name": "Refunds",
+      "item": []
+    },
+    {
+      "name": "Deliveries",
+      "item": []
+    },
+    {
+      "name": "Delivery Tracking",
+      "item": []
+    },
+    {
+      "name": "Delivery Partners",
+      "item": []
+    },
+    {
+      "name": "Prescriptions",
+      "item": []
+    },
+    {
+      "name": "Prescription Items",
+      "item": []
+    },
+    {
+      "name": "Reviews",
+      "item": []
+    },
+    {
+      "name": "Support Tickets",
+      "item": []
+    },
+    {
+      "name": "Support Ticket Messages",
+      "item": []
+    },
+    {
+      "name": "Notifications",
+      "item": []
+    },
+    {
+      "name": "User Addresses",
+      "item": []
+    }
+  ]
+}

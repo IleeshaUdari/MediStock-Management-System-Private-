@@ -1,0 +1,27 @@
+mat-card {
+
+    border-radius: 18px;
+
+    transition: .3s;
+
+}
+
+mat-card:hover {
+
+    transform: translateY(-6px);
+
+}
+
+mat-card.border-2 {
+
+    border-color: #0d47a1;
+
+    background: rgb(217, 255, 237);
+
+}
+
+button {
+
+    font-weight: 600;
+
+}

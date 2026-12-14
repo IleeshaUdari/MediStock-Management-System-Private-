@@ -1,0 +1,317 @@
+<div class="max-w-[1000px] mx-auto pb-10">
+
+  <nav class="text-sm text-gray-400 mb-2 flex items-center gap-1.5">
+    <a routerLink="/pharmacy/inventory" class="hover:text-gray-600">Inventory</a>
+    <mat-icon class="!text-[16px] !w-4 !h-4">chevron_right</mat-icon>
+    <span class="text-gray-500">Add Product</span>
+  </nav>
+
+  <h1 class="text-2xl font-semibold text-gray-900 mb-6">Add New Product</h1>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="space-y-5">
+
+    <section class="bg-white rounded-xl border border-gray-200 p-5 sm:p-6">
+
+      <h2 class="text-sm font-semibold text-gray-700 mb-4">Basic Details</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Medicine Name *</mat-label>
+
+          <input matInput formControlName="name" placeholder="e.g., Amoxicillin 500mg" />
+
+          <mat-error *ngIf="form.get('name')?.hasError('required')">Medicine name is required</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>SKU</mat-label>
+
+          <input matInput formControlName="sku" placeholder="MED-0000" />
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Generic Name</mat-label>
+
+          <input matInput formControlName="genericName" placeholder="e.g., Amoxicillin" />
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Brand</mat-label>
+
+          <input matInput formControlName="brand" placeholder="e.g., Amoxil" />
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Medicine Category *</mat-label>
+
+          <mat-select formControlName="medicineCategoryId">
+
+            <mat-option *ngFor="let opt of medicineCategories()" [value]="opt.id">{{ opt.name }}</mat-option>
+
+          </mat-select>
+
+          <mat-error *ngIf="form.get('medicineCategoryId')?.hasError('required')">Category is required</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Storefront Category</mat-label>
+
+          <mat-select formControlName="categoryId">
+
+            <mat-option [value]="null">None</mat-option>
+
+            <mat-option *ngFor="let opt of categories()" [value]="opt.id">{{ opt.name }}</mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Manufacturer</mat-label>
+
+          <input matInput formControlName="manufacturer" placeholder="PharmaCorp Inc." />
+
+        </mat-form-field>
+
+        <div class="grid grid-cols-2 gap-4">
+
+          <mat-form-field appearance="outline" class="w-full">
+
+            <mat-label>Strength</mat-label>
+
+            <input matInput formControlName="strength" placeholder="500mg" />
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+
+            <mat-label>Pack Size</mat-label>
+
+            <input matInput formControlName="packSize" placeholder="10 x 10 Tablets" />
+
+          </mat-form-field>
+
+        </div>
+
+      </div>
+
+      <mat-form-field appearance="outline" class="w-full">
+
+        <mat-label>Description</mat-label>
+
+        <textarea matInput rows="3" formControlName="description" placeholder="Product details, usage instructions..."></textarea>
+
+      </mat-form-field>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Composition</mat-label>
+
+          <textarea matInput rows="2" formControlName="composition" placeholder="Active ingredients..."></textarea>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Storage Instructions</mat-label>
+
+          <textarea matInput rows="2" formControlName="storageInstructions" placeholder="Store below 25°C, away from light..."></textarea>
+
+        </mat-form-field>
+
+      </div>
+
+    </section>
+
+    <section class="bg-white rounded-xl border border-gray-200 p-5 sm:p-6">
+
+      <h2 class="text-sm font-semibold text-gray-700 mb-4">Stock &amp; Pricing</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Batch Number</mat-label>
+
+          <input matInput formControlName="batchNumber" placeholder="BN-XXXX" />
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Expiry Date *</mat-label>
+
+          <input matInput type="date" formControlName="expiryDate" />
+
+          <mat-error *ngIf="form.get('expiryDate')?.hasError('required')">Expiry date is required</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Initial Quantity</mat-label>
+
+          <input matInput type="number" min="0" formControlName="stockQuantity" />
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Reorder Level</mat-label>
+
+          <input matInput type="number" min="0" formControlName="reorderLevel" />
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Price *</mat-label>
+
+          <span matPrefix class="pr-1 text-gray-500">$&nbsp;</span>
+
+          <input matInput type="number" min="0" step="0.01" formControlName="price" placeholder="0.00" />
+
+          <mat-error *ngIf="form.get('price')?.hasError('required')">Price is required</mat-error>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+
+          <mat-label>Discount Price</mat-label>
+
+          <span matPrefix class="pr-1 text-gray-500">$&nbsp;</span>
+
+          <input matInput type="number" min="0" step="0.01" formControlName="discountPrice" placeholder="0.00" />
+
+        </mat-form-field>
+
+      </div>
+
+    </section>
+
+    <section class="bg-white rounded-xl border border-gray-200 p-5 sm:p-6">
+
+      <div class="flex items-center justify-between mb-1">
+
+        <h2 class="text-sm font-semibold text-gray-700">Product Images</h2>
+
+        <span class="text-xs text-gray-400">{{ images().length }} / {{ maxImages }}</span>
+
+      </div>
+
+      <p class="text-xs text-gray-500 mb-4">Add at least one image. Click a thumbnail's star to make it the primary image.</p>
+
+      <div class="flex flex-wrap gap-3">
+
+        <div *ngFor="let image of images(); trackBy: trackByClientId" class="relative w-28 h-28 rounded-lg overflow-hidden border border-gray-200 group">
+
+          <img [src]="image.previewUrl" [alt]="image.file.name" class="w-full h-full object-cover" />
+
+          <div class="img-overlay absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-start justify-between p-1.5">
+
+            <button type="button" (click)="setPrimaryImage(image.clientId)" matTooltip="Set as primary image" class="w-6 h-6 rounded-full flex items-center justify-center" [ngClass]="image.isPrimary ? 'bg-amber-400' : 'bg-white/70'">
+
+              <mat-icon class="!text-[16px] !w-4 !h-4 !leading-4" [class.text-white]="image.isPrimary" [class.text-gray-700]="!image.isPrimary">
+                star
+              </mat-icon>
+
+            </button>
+
+            <button type="button" (click)="removeImage(image.clientId)" matTooltip="Remove image" class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center">
+
+              <mat-icon class="!text-[16px] !w-4 !h-4 !leading-4 text-red-600">close</mat-icon>
+
+            </button>
+
+          </div>
+
+          <span *ngIf="image.isPrimary" class="absolute bottom-1 left-1 bg-amber-400 text-white text-[10px] font-medium px-1.5 py-0.5 rounded">
+            Primary
+          </span>
+
+        </div>
+
+        <label *ngIf="images().length < maxImages" class="upload-dropzone w-28 h-28 rounded-lg border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 cursor-pointer hover:border-blue-400 hover:text-blue-500 transition-colors" [class.border-blue-400]="isDragOver()" [class.text-blue-500]="isDragOver()" (drop)="onImageDrop($event)" (dragover)="onDragOver($event)" (dragleave)="onDragLeave()">
+
+          <mat-icon class="!text-[22px] !w-6 !h-6 mb-1">add_photo_alternate</mat-icon>
+
+          <span class="text-xs">Upload Image</span>
+
+          <input type="file" accept="image/*" multiple class="hidden" (change)="onImagesSelected($event)" />
+
+        </label>
+
+      </div>
+
+    </section>
+
+    <section class="bg-white rounded-xl border border-gray-200 p-5 sm:p-6 space-y-5">
+
+      <div class="flex items-start justify-between gap-4">
+
+        <div>
+          <p class="text-sm font-medium text-gray-900">Prescription Required</p>
+          <p class="text-xs text-gray-500 mt-0.5">Does this medication require a doctor's prescription for sale?</p>
+        </div>
+
+        <mat-slide-toggle formControlName="requiresPrescription" color="primary"></mat-slide-toggle>
+
+      </div>
+
+      <div class="flex items-start justify-between gap-4 pt-4 border-t border-gray-100">
+
+        <div>
+          <p class="text-sm font-medium text-gray-900">Controlled Substance</p>
+          <p class="text-xs text-gray-500 mt-0.5">Flag this medicine as a controlled substance requiring extra tracking.</p>
+        </div>
+
+        <mat-slide-toggle formControlName="isControlledSubstance" color="primary"></mat-slide-toggle>
+
+      </div>
+
+      <div class="flex items-start justify-between gap-4 pt-4 border-t border-gray-100">
+
+        <div>
+          <p class="text-sm font-medium text-gray-900">List Immediately</p>
+          <p class="text-xs text-gray-500 mt-0.5">Make this listing available for customers to order as soon as it's saved.</p>
+        </div>
+
+        <mat-slide-toggle formControlName="isAvailable" color="primary"></mat-slide-toggle>
+      </div>
+
+    </section>
+
+    <div class="flex items-center justify-end gap-3">
+
+      <button type="button" mat-stroked-button class="!h-11 !px-5" (click)="cancel()" [disabled]="submitting()">
+        Cancel
+      </button>
+
+      <button type="submit" mat-flat-button color="primary" class="!h-11 !px-6" [disabled]="submitting()">
+
+        <mat-icon *ngIf="submitting()" class="animate-spin !text-[18px] !mr-1">progress_activity</mat-icon>
+
+        {{ submitting() ? 'Saving...' : 'Save Product' }}
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

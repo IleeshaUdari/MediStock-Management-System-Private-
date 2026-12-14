@@ -1,0 +1,297 @@
+<div class="min-h-screen bg-slate-50 text-slate-800 font-sans">
+
+  <main class="w-full max-w-7xl mx-auto px-6 py-8 space-y-6">
+
+    <div class="flex items-center justify-between">
+
+      <div>
+
+        <h1 class="text-2xl font-semibold text-slate-900">
+          Medicine Management
+        </h1>
+
+        <p class="text-xs text-slate-500 mt-0.5">
+          Manage the medicines and products available in your pharmacy.
+        </p>
+
+      </div>
+
+      <button (click)="openAddModal()" mat-raised-button class="!bg-blue-600 !text-white !text-xs font-bold !px-4 !py-2 !rounded-lg flex items-center gap-2">
+
+        <mat-icon class="!w-4 !h-4 !text-base">add</mat-icon>
+
+        <span>Add Medicine</span>
+
+      </button>
+
+    </div>
+
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+
+        <div>
+
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            TOTAL MEDICINES
+          </p>
+
+          <p class="text-xl font-black text-slate-800 mt-1">
+            {{ totalMedicinesCount }}
+          </p>
+
+        </div>
+
+        <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-900 flex items-center justify-center">
+          <mat-icon>medication</mat-icon>
+        </div>
+
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+
+        <div>
+
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            ACTIVE MEDICINES
+          </p>
+
+          <p class="text-xl font-black text-slate-800 mt-1">
+            {{ activeMedicinesCount }}
+          </p>
+
+        </div>
+
+        <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+
+        <div>
+
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            LOW STOCK
+          </p>
+
+          <div class="flex items-center gap-2 mt-1">
+
+            <p class="text-xl font-black text-slate-800">
+              {{ lowStockCount }}
+            </p>
+
+            <span class="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded">
+              +2
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+          <mat-icon>warning</mat-icon>
+        </div>
+
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            OUT OF STOCK
+          </p>
+
+          <p class="text-xl font-black text-slate-800 mt-1">
+            {{ outOfStockCount }}
+          </p>
+        </div>
+
+        <div class="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+          <mat-icon>error</mat-icon>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+      <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+
+        <div class="relative flex-1 min-w-[280px]">
+
+          <mat-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 !w-4 !h-4 !text-base">
+            search
+          </mat-icon>
+
+          <input type="text" placeholder="Search by medicine name, SKU or category..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-blue-900" />
+
+        </div>
+
+        <div class="flex items-center gap-3 text-xs">
+
+          <select class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium focus:outline-none">
+            <option value="">Category</option>
+          </select>
+
+          <select class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium focus:outline-none">
+            <option value="">Stock Status</option>
+          </select>
+
+          <select class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium focus:outline-none">
+            <option value="">Sort By</option>
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full text-left border-collapse">
+
+          <thead>
+
+          <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <th class="py-3 px-4">MEDICINE</th>
+            <th class="py-3 px-4">SKU</th>
+            <th class="py-3 px-4">CATEGORY</th>
+            <th class="py-3 px-4">PRICE RATE</th>
+            <th class="py-3 px-4">STOCK</th>
+            <th class="py-3 px-4">PRESCRIPTION</th>
+            <th class="py-3 px-4">STATUS</th>
+            <th class="py-3 px-4 text-right">ACTION</th>
+          </tr>
+
+          </thead>
+
+          <tbody class="divide-y divide-slate-100 text-xs font-medium text-slate-700">
+
+          <tr *ngFor="let item of medicines" class="hover:bg-slate-50/50 transition-colors cursor-pointer" (click)="openDetailsModal(item)">
+
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-3">
+
+                <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-900 flex items-center justify-center font-bold text-xs shrink-0">
+                  <mat-icon class="!w-4 !h-4 !text-base">
+                    medication
+                  </mat-icon>
+                </div>
+
+                <div>
+                  <p class="font-bold text-slate-900">
+                    {{ item.name }}
+                  </p>
+                  <p class="text-[11px] text-slate-400">
+                    {{ item.dosage }}
+                  </p>
+                </div>
+
+              </div>
+
+            </td>
+
+            <td class="py-3.5 px-4 font-mono text-[11px] text-slate-500">
+              {{ item.sku }}
+            </td>
+
+            <td class="py-3.5 px-4">
+              {{ item.category }}
+            </td>
+
+            <td class="py-3.5 px-4 font-bold text-slate-900">
+              Rs. {{ item.priceRate | number:'1.2-2' }}
+            </td>
+
+            <td class="py-3.5 px-4">
+
+              <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full"
+                    [ngClass]="
+                      item.stock <= item.lowThreshold
+                        ? 'bg-amber-500'
+                        : 'bg-emerald-500'"></span>
+
+                <span class="font-bold">
+                    {{ item.stock }}
+                  </span>
+
+              </div>
+
+            </td>
+
+            <td class="py-3.5 px-4">
+
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase" [ngClass]="  item.prescription  ? 'bg-amber-100 text-amber-800'  : 'bg-slate-100 text-slate-600'">
+                  {{ item.prescription ? 'REQUIRED' : 'NOT REQUIRED' }}
+                </span>
+
+            </td>
+
+            <td class="py-3.5 px-4">
+
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase"
+                  [ngClass]="
+                    item.status === 'ACTIVE'
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-slate-100 text-slate-600'
+                  ">
+
+                  {{ item.status }}
+
+                </span>
+
+            </td>
+
+            <td class="py-3.5 px-4 text-right" (click)="$event.stopPropagation()">
+
+              <button (click)="openStockModal(item)" mat-button class="!min-w-0 !px-2 text-blue-900 font-bold hover:bg-blue-50 !text-xs">
+                Update Stock
+              </button>
+
+            </td>
+
+          </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+
+        <span>
+          Showing 1-10 of 124 medicines
+        </span>
+
+        <div class="flex items-center gap-1">
+
+          <button class="w-7 h-7 rounded border border-slate-200 flex items-center justify-center bg-white hover:bg-slate-50">
+            &lsaquo;
+          </button>
+
+          <button class="w-7 h-7 rounded border border-blue-900 bg-blue-900 text-white font-bold flex items-center justify-center">
+            1
+          </button>
+
+          <button class="w-7 h-7 rounded border border-slate-200 flex items-center justify-center bg-white hover:bg-slate-50">
+            2
+          </button>
+
+          <button class="w-7 h-7 rounded border border-slate-200 flex items-center justify-center bg-white hover:bg-slate-50">
+            &rsaquo;
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+</div>

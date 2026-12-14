@@ -1,0 +1,7 @@
+<img *ngIf="resolvedImageUrl() && !imageFailed()" [src]="resolvedImageUrl()" [alt]="name" (error)="onImageError()" class="rounded-full object-cover shrink-0" [ngClass]="sizeClasses()"/>
+
+<div *ngIf="!resolvedImageUrl() || imageFailed()" class="rounded-full flex items-center justify-center font-semibold shrink-0" [ngClass]="sizeClasses()" [style.backgroundColor]="colors().bg" [style.color]="colors().fg">
+
+  {{ initials() }}
+
+</div>

@@ -1,0 +1,77 @@
+<div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+  <app-checkout-progress [step]="3"></app-checkout-progress>
+
+  <h1 class="text-xl font-semibold text-gray-900 mb-5">Payment Method</h1>
+
+  <mat-card class="!rounded-2xl !shadow-sm !border !border-gray-100 !p-5 sm:!p-6">
+
+    <div class="space-y-3">
+
+      <button type="button" (click)="selectMethod(PaymentMethod.ONLINE)" class="w-full text-left flex items-start gap-3 rounded-xl border p-4 transition-colors"
+        [ngClass]="selectedMethod() === PaymentMethod.ONLINE
+          ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600'
+          : 'border-gray-200 hover:border-gray-300'">
+
+        <mat-radio-button [checked]="selectedMethod() === PaymentMethod.ONLINE" disabled></mat-radio-button>
+
+        <div>
+
+          <p class="text-sm font-medium text-gray-900">Online Payment</p>
+          <p class="text-xs text-gray-500 mt-0.5">Pay securely online using PayHere.</p>
+
+        </div>
+
+      </button>
+
+      <button type="button" (click)="selectMethod(PaymentMethod.COD)" class="w-full text-left flex items-start gap-3 rounded-xl border p-4 transition-colors"
+        [ngClass]="selectedMethod() === PaymentMethod.COD
+          ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600'
+          : 'border-gray-200 hover:border-gray-300'">
+
+        <mat-radio-button [checked]="selectedMethod() === PaymentMethod.COD" disabled></mat-radio-button>
+
+        <div>
+          <p class="text-sm font-medium text-gray-900">Cash on Delivery</p>
+          <p class="text-xs text-gray-500 mt-0.5">Pay when your order is delivered.</p>
+        </div>
+
+      </button>
+
+    </div>
+
+    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+      <span class="font-medium text-gray-900">Total to Pay</span>
+      <span class="text-xl font-bold text-blue-700">LKR {{ totals().total.toFixed(2) }}</span>
+    </div>
+
+  </mat-card>
+
+  <div class="flex justify-between items-center mt-8">
+
+    <button mat-button (click)="previousStep()" [disabled]="processing()">
+      <mat-icon class="!text-[18px] !mr-1">arrow_back</mat-icon>
+      Back
+    </button>
+
+    <button mat-flat-button color="primary" [disabled]="processing()" (click)="pay()">
+
+      <mat-icon *ngIf="processing()" class="!text-[18px] !mr-1 animate-spin">progress_activity</mat-icon>
+
+      {{ selectedMethod() === PaymentMethod.ONLINE ? (processing() ? 'Processing…' : 'Pay Now') : 'Place Order' }}
+
+      <mat-icon *ngIf="!processing()" class="!text-[18px] !ml-1">arrow_forward</mat-icon>
+
+    </button>
+
+  </div>
+
+  <p class="flex items-center gap-1 justify-center text-xs text-gray-400 mt-5">
+
+    <mat-icon class="!text-[14px]">lock</mat-icon>
+
+    256-bit HIPAA Compliant Encryption
+
+  </p>
+
+</div>

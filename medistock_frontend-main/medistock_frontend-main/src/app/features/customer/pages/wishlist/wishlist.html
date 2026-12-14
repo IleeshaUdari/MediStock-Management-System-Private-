@@ -1,0 +1,56 @@
+<div class="min-h-screen bg-slate-50">
+
+  <div class="mx-auto max-w-7xl px-6 py-10 lg:px-16">
+
+    <header class="mb-8">
+
+      <h1 class="text-2xl font-bold text-slate-900">Your Wishlist</h1>
+
+      <p class="mt-1 text-sm text-slate-500">Manage your saved healthcare products.</p>
+
+    </header>
+
+    <div *ngIf="wishlist.loading()" class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-20 text-center">
+
+      <mat-icon class="!text-4xl text-slate-300 animate-pulse">hourglass_empty</mat-icon>
+      <p class="mt-4 text-sm font-medium text-slate-500">Loading your wishlist…</p>
+
+    </div>
+
+    <div *ngIf="wishlist.error() && !wishlist.loading()" class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      {{ wishlist.error() }}
+    </div>
+
+    <div *ngIf="!wishlist.loading() && wishlist.totalItems() === 0" class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-20 text-center">
+
+      <mat-icon class="!text-5xl text-slate-200">favorite_border</mat-icon>
+
+      <p class="mt-4 text-sm font-medium text-slate-700">Your wishlist is empty</p>
+      <p class="mt-1 text-sm text-slate-400">Save products you're interested in and they'll show up here.</p>
+
+      <button mat-flat-button color="primary" class="!mt-6 !rounded-lg !px-5" routerLink="/home">
+        Browse Products
+      </button>
+
+    </div>
+
+    <ng-container *ngIf="!wishlist.loading() && wishlist.totalItems() > 0">
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+        <app-wishlist-product-card *ngFor="let item of wishlist.pagedItems(); trackBy: trackById" [item]="item" (remove)="onRemove($event)" (addToCart)="onAddToCart($event)" />
+
+      </div>
+
+      <div class="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white">
+
+        <app-pagination [page]="wishlist.page()" [pageSize]="wishlist.pageSize" [itemCount]="wishlist.pagedItems().length" [totalItems]="wishlist.totalItems()" label="saved products" (pageChange)="onPageChange($event)" />
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</div>
+

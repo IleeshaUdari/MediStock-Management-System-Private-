@@ -1,0 +1,132 @@
+:host {
+
+    display: block;
+    min-height: 100vh;
+    background: #f8fafc;
+
+}
+
+mat-card {
+
+    border-radius: 20px;
+    overflow: hidden;
+
+}
+
+mat-card-content {
+
+    padding: 2rem;
+
+}
+
+mat-card-actions {
+
+    padding: 1.5rem 2rem;
+
+}
+
+.upload-box {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    min-height: 260px;
+
+    border: 2px dashed #CBD5E1;
+
+    border-radius: 18px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.upload-box:hover {
+
+    border-color: #1565C0;
+
+    background: #F8FBFF;
+
+}
+
+.upload-box mat-icon {
+
+    font-size: 64px;
+
+    width: 64px;
+
+    height: 64px;
+
+    color: #1565C0;
+
+}
+
+.upload-box h3 {
+
+    margin-top: 20px;
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+}
+
+.upload-box p {
+
+    margin-top: 10px;
+
+    color: #64748B;
+
+}
+
+.upload-box span {
+
+    margin-top: 18px;
+
+    color: #1565C0;
+
+    font-weight: 600;
+
+    word-break: break-word;
+
+}
+
+mat-progress-bar {
+
+    height: 8px;
+
+    border-radius: 999px;
+
+}
+
+button {
+
+    min-width: 170px;
+
+}
+
+@media (max-width:768px) {
+
+    mat-card-actions {
+
+        flex-direction: column-reverse;
+
+        gap: 16px;
+
+    }
+
+    button {
+
+        width: 100%;
+
+    }
+
+}

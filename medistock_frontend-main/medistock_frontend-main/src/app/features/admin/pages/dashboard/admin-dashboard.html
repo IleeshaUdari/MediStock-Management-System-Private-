@@ -1,0 +1,261 @@
+<div class="p-6 md:p-8 max-w-[1500px] mx-auto space-y-6 bg-slate-50 min-h-screen">
+
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+    <div>
+
+      <h1 class="text-2xl font-bold text-slate-900">Dashboard</h1>
+      <p class="text-xs text-slate-500">Key metrics and recent activity for MediStock network.</p>
+
+    </div>
+
+    <div class="flex items-center gap-3">
+
+      <button mat-stroked-button class="!rounded-lg text-slate-700 bg-white border border-slate-200 !text-xs font-semibold px-3 py-1.5 flex items-center gap-2">
+        <mat-icon class="!w-4 !h-4 !text-base">calendar_today</mat-icon>
+        Last 30 Days
+      </button>
+
+      <button mat-flat-button color="primary" class="!rounded-lg bg-blue-700 text-white !text-xs font-semibold px-4 py-1.5 flex items-center gap-2">
+        <mat-icon class="!w-4 !h-4 !text-base">file_download</mat-icon>
+        Export Report
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+    <mat-card class="!bg-white !p-5 !rounded-xl border border-slate-200 bg-white !shadow-sm flex flex-col justify-between">
+
+      <div>
+
+        <div class="flex items-center justify-between mb-2">
+
+          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">TOTAL USERS</span>
+
+          <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <mat-icon class="!w-5 !h-5 !text-xl">group</mat-icon>
+          </div>
+
+        </div>
+
+        <div class="text-3xl font-extrabold text-slate-900 mb-4">{{ totalUsers | number }}</div>
+
+      </div>
+
+      <div class="flex items-center gap-3 text-xs font-semibold">
+
+        <div class="flex items-center gap-1 text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+          <span class="font-bold text-slate-900">{{ activeUsers | number }}</span> Active
+        </div>
+
+        <div class="flex items-center gap-1 text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>
+          <span class="font-bold text-slate-900">{{ suspendedUsers }}</span> Suspended
+        </div>
+
+      </div>
+
+    </mat-card>
+
+    <mat-card class="!bg-white !p-5 !rounded-xl border border-slate-200 bg-white !shadow-sm flex flex-col justify-between">
+
+      <div>
+        <div class="flex items-center justify-between mb-2">
+
+          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">TOTAL CUSTOMERS</span>
+          <mat-icon class="text-slate-400 !w-5 !h-5 !text-xl">person_outline</mat-icon>
+
+        </div>
+
+        <div class="text-3xl font-extrabold text-slate-900 mb-4">{{ totalCustomers }}</div>
+
+      </div>
+
+      <div class="text-xs font-medium text-emerald-600 flex items-center gap-1">
+
+        <mat-icon class="!w-4 !h-4 !text-base">trending_up</mat-icon>
+        {{ customerGrowth }}
+
+      </div>
+
+    </mat-card>
+
+    <mat-card class="!bg-white !p-5 !rounded-xl border border-slate-200 bg-white !shadow-sm flex flex-col justify-between">
+
+      <div>
+
+        <div class="flex items-center justify-between mb-2">
+
+          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">TOTAL PHARMACIES</span>
+
+          <mat-icon class="text-slate-400 !w-5 !h-5 !text-xl">local_pharmacy</mat-icon>
+
+        </div>
+
+        <div class="text-3xl font-extrabold text-slate-900 mb-4">{{ totalPharmacies }}</div>
+
+      </div>
+
+      <div class="text-xs font-medium text-emerald-600 flex items-center gap-1">
+
+        <mat-icon class="!w-4 !h-4 !text-base">trending_up</mat-icon>
+        {{ pharmacyGrowth }}
+
+      </div>
+
+    </mat-card>
+
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+    <mat-card class="!bg-white !p-5 !rounded-xl border border-amber-200 bg-amber-50/40 !shadow-sm">
+
+      <div class="flex items-center justify-between mb-1">
+
+        <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider">PENDING REGISTRATIONS</span>
+        <mat-icon class="text-amber-700 !w-5 !h-5 !text-xl">assignment</mat-icon>
+
+      </div>
+
+      <div class="text-3xl font-extrabold text-amber-900 mb-3">{{ pendingRegistrations }}</div>
+
+      <a href="javascript:void(0)" class="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1">
+        Review Applications &rarr;
+      </a>
+
+    </mat-card>
+
+    <mat-card class="!bg-white !p-5 !rounded-xl border border-rose-200 bg-rose-50/40 !shadow-sm">
+
+      <div class="flex items-center justify-between mb-1">
+
+        <span class="text-[11px] font-bold text-rose-800 uppercase tracking-wider">RECENT COMPLAINTS</span>
+        <mat-icon class="text-rose-700 !w-5 !h-5 !text-xl">warning</mat-icon>
+
+      </div>
+
+      <div class="text-3xl font-extrabold text-rose-900 mb-3">{{ recentComplaints }}</div>
+
+      <a href="javascript:void(0)" class="text-xs font-bold text-rose-700 hover:text-rose-800 flex items-center gap-1">
+        View Tickets &rarr;
+      </a>
+
+    </mat-card>
+
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <mat-card class="!bg-white lg:col-span-2 !p-0 !rounded-xl border border-slate-200 bg-white !shadow-sm overflow-hidden">
+
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+
+        <h2 class="text-base font-bold text-slate-900">Recent Activity</h2>
+
+        <a href="javascript:void(0)" class="text-xs font-semibold text-blue-600 hover:text-blue-700">View All</a>
+
+      </div>
+
+      <div class="divide-y divide-slate-100">
+
+        <div *ngFor="let item of recentActivities" class="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+
+          <div class="flex items-center gap-4">
+
+            <div [ngClass]="{
+              'bg-blue-50 text-blue-600': item.type === 'pharmacy_signup',
+              'bg-rose-50 text-rose-600': item.type === 'customer_suspended',
+              'bg-emerald-50 text-emerald-600': item.type === 'pharmacy_approved',
+              'bg-amber-50 text-amber-600': item.type === 'customer_status'
+            }" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+
+              <mat-icon class="!w-5 !h-5 !text-xl" *ngIf="item.type === 'pharmacy_signup'">store</mat-icon>
+              <mat-icon class="!w-5 !h-5 !text-xl" *ngIf="item.type === 'customer_suspended'">no_accounts</mat-icon>
+              <mat-icon class="!w-5 !h-5 !text-xl" *ngIf="item.type === 'pharmacy_approved'">verified</mat-icon>
+              <mat-icon class="!w-5 !h-5 !text-xl" *ngIf="item.type === 'customer_status'">card_membership</mat-icon>
+
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-800">{{ item.title }}</p>
+              <p class="text-xs text-slate-500">{{ item.subtitle }}</p>
+            </div>
+
+          </div>
+
+          <span class="text-xs text-slate-400 font-medium whitespace-nowrap ml-4">{{ item.time }}</span>
+
+        </div>
+
+      </div>
+
+    </mat-card>
+
+    <mat-card class="!bg-white !p-5 !rounded-xl border border-slate-200 bg-white !shadow-sm flex flex-col justify-between space-y-6">
+
+      <div>
+
+        <h2 class="text-base font-bold text-slate-900 mb-4">System Status</h2>
+
+        <div class="space-y-4 mb-6">
+
+          <div>
+
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-600">API Uptime</span>
+              <span class="text-emerald-600 font-bold">{{ apiUptimePercentage }}%</span>
+            </div>
+
+            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="bg-emerald-500 h-1.5 rounded-full" [style.width.%]="apiUptimePercentage"></div>
+            </div>
+
+          </div>
+
+          <div>
+
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-600">Database Load</span>
+              <span class="text-slate-800 font-bold">{{ databaseLoadPercentage }}%</span>
+            </div>
+
+            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="bg-blue-600 h-1.5 rounded-full" [style.width.%]="databaseLoadPercentage"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div>
+
+          <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">QUICK ACTIONS</span>
+
+          <div class="space-y-2">
+
+            <a href="javascript:void(0)" class="flex items-center justify-between p-2.5 rounded-lg text-xs font-semibold text-blue-600 hover:bg-blue-50 transition-colors">
+              <span>Manage Roles</span>
+              <mat-icon class="!w-4 !h-4 !text-base">chevron_right</mat-icon>
+            </a>
+
+            <a href="javascript:void(0)" class="flex items-center justify-between p-2.5 rounded-lg text-xs font-semibold text-blue-600 hover:bg-blue-50 transition-colors">
+              <span>System Settings</span>
+              <mat-icon class="!w-4 !h-4 !text-base">chevron_right</mat-icon>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </mat-card>
+
+  </div>
+
+</div>

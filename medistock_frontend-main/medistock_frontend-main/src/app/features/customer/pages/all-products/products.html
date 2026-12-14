@@ -1,0 +1,151 @@
+<div class="min-h-screen bg-slate-50">
+
+  <div class="mx-auto max-w-7xl px-6 py-10 lg:px-16">
+
+    <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
+
+      <aside class="space-y-6">
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+
+          <h1 class="text-xl font-bold text-blue-800">Categories</h1>
+          <p class="text-[11px] text-slate-400 font-medium mt-0.5">Procurement Filter</p>
+
+          <nav class="mt-4 space-y-1">
+
+            <button *ngFor="let cat of categories" type="button" (click)="selectCategory(cat.value)" class="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-semibold text-left transition-colors" [ngClass]="isCategoryActive(cat.value) ? 'bg-blue-50 text-blue-800' : 'text-slate-600 hover:bg-slate-50'">
+              <mat-icon class="!w-4 !h-4 !text-base">{{ cat.icon }}</mat-icon>
+              {{ cat.label }}
+            </button>
+
+          </nav>
+
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+
+          <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide">Therapeutic Class</h3>
+
+          <label class="flex items-center gap-2 text-[13px] text-slate-700 cursor-pointer">
+            <input type="checkbox" checked disabled class="rounded border-slate-300 text-blue-700" />
+            All
+          </label>
+
+          <label *ngFor="let tc of therapeuticClasses" class="flex items-center gap-2 text-[13px] text-slate-700 cursor-pointer">
+            <input type="checkbox" [checked]="isTherapeuticClassChecked(tc)" (change)="onToggleTherapeuticClass(tc)" class="rounded border-slate-300 text-blue-700" />
+            {{ tc }}
+          </label>
+
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+
+          <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide">Price Range</h3>
+
+          <div class="flex items-center gap-2">
+            <input type="number" min="0" [(ngModel)]="minPrice" (ngModelChange)="applyPriceRange()" placeholder="$0" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-700" />
+            <span class="text-slate-300">&mdash;</span>
+            <input type="number" min="0" [(ngModel)]="maxPrice" (ngModelChange)="applyPriceRange()" placeholder="$1000+" class="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-blue-700" />
+          </div>
+
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+
+          <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide">Minimum Rating</h3>
+
+          <div class="flex flex-col gap-2">
+
+            <button *ngFor="let r of ratingOptions" type="button" (click)="onSelectMinRating(r)" class="flex items-center gap-2 text-[13px] rounded-lg px-1.5 py-1 transition-colors" [ngClass]="products.filters().minRating === r ? 'text-blue-800 font-semibold' : 'text-slate-600'">
+
+              <span class="flex items-center gap-0.5">
+                <mat-icon *ngFor="let s of [1,2,3,4,5]" class="!w-3.5 !h-3.5 !text-sm" [class.text-amber-400]="s <= r" [class.text-slate-200]="s > r">star</mat-icon>
+              </span>
+
+              & Up
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+
+          <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide">Availability</h3>
+
+          <label class="flex items-center gap-2 text-[13px] text-slate-700 cursor-pointer">
+            <input type="checkbox" [checked]="products.filters().inStockOnly" (change)="onInStockToggle($any($event.target).checked)" class="rounded border-slate-300 text-blue-700" />
+            In Stock Only
+          </label>
+
+        </div>
+
+        <button (click)="clearFilters()" class="w-full text-center text-xs font-semibold text-blue-700 hover:underline py-1">
+          Clear All Filters
+        </button>
+
+      </aside>
+
+      <section class="min-w-0">
+
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-5">
+
+          <p class="text-sm text-slate-500">
+            Showing <span class="font-semibold text-slate-800">{{ products.pagedItems().length }}</span> of
+            <span class="font-semibold text-slate-800">{{ products.totalItems() | number }}</span> results
+          </p>
+
+          <div class="flex items-center gap-3">
+
+            <div class="relative">
+              <mat-icon class="!absolute !left-3 !top-1/2 !-translate-y-1/2 !text-lg text-slate-400">search</mat-icon>
+              <input
+                type="text"
+                name="productSearch"
+                [(ngModel)]="searchTerm"
+                (ngModelChange)="onSearch()"
+                placeholder="Search products..."
+                class="w-56 rounded-lg border border-slate-200 bg-white py-2 pl-10 pr-3 text-sm text-slate-700 outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700"
+              />
+            </div>
+
+            <button mat-stroked-button class="!border-slate-300 !text-slate-700 !text-xs !font-semibold !rounded-lg !py-2">
+              Sort By: Recommended
+              <mat-icon class="!w-4 !h-4 !text-base !ml-1">expand_more</mat-icon>
+            </button>
+
+          </div>
+
+        </div>
+
+        <div *ngIf="products.totalItems() === 0" class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-20 text-center">
+
+          <mat-icon class="!text-5xl text-slate-200">inventory_2</mat-icon>
+          <p class="mt-4 text-sm font-medium text-slate-700">No products found</p>
+          <p class="mt-1 text-sm text-slate-400">Try adjusting your search or filters.</p>
+
+        </div>
+
+        <ng-container *ngIf="products.totalItems() > 0">
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+
+            <app-product-card *ngFor="let product of products.pagedItems(); trackBy: trackById" [product]="product" [isWishlisted]="isWishlisted(product)" (toggleWishlist)="onToggleWishlist($event)" (addToCart)="onAddToCart($event)" />
+
+          </div>
+
+          <div class="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white">
+
+            <app-pagination [page]="products.page()" [pageSize]="products.pageSize" [itemCount]="products.pagedItems().length" [totalItems]="products.totalItems()" label="results" (pageChange)="onPageChange($event)" />
+
+          </div>
+
+        </ng-container>
+
+      </section>
+
+    </div>
+
+  </div>
+
+</div>

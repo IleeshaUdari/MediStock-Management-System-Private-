@@ -1,0 +1,189 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+  <app-checkout-progress [step]="1"></app-checkout-progress>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+
+    <div class="lg:col-span-2">
+
+      <mat-card class="!rounded-2xl !shadow-sm !border !border-gray-100 !p-5 sm:!p-6">
+
+        <div class="flex items-center gap-2 mb-4">
+
+          <mat-icon class="text-blue-700">local_shipping</mat-icon>
+
+          <h2 class="text-lg font-semibold text-gray-900">Delivery Address</h2>
+
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <button type="button" *ngFor="let address of addresses()" (click)="selectAddress(address.id)" class="text-left rounded-xl border p-4 transition-colors"
+            [ngClass]="selectedAddressId() === address.id ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600' : 'border-gray-200 hover:border-gray-300'">
+
+            <div class="flex items-center justify-between mb-2">
+
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500">
+
+                <mat-icon class="!text-[16px]">{{ address.isPrimary ? 'local_hospital' : 'location_on' }}</mat-icon>
+                {{ address.label }}
+
+              </span>
+
+              <mat-icon *ngIf="selectedAddressId() === address.id" class="!text-[18px] text-blue-600">check_circle</mat-icon>
+
+            </div>
+
+            <p class="text-sm font-medium text-gray-900">{{ address.address1 }}</p>
+            <p *ngIf="address.address2" class="text-sm text-gray-600">{{ address.address2 }}</p>
+            <p class="text-sm text-gray-600">{{ address.city }}, {{ address.district }} {{ address.postalCode }}</p>
+
+          </button>
+
+        </div>
+
+        <button type="button" (click)="toggleAddForm()" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800">
+          <mat-icon class="!text-[18px]">add_circle</mat-icon>
+          Add New Address
+        </button>
+
+        <form *ngIf="showAddForm()" [formGroup]="addressForm" (ngSubmit)="saveNewAddress()" class="mt-4 border-t border-gray-100 pt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+
+          <mat-form-field appearance="outline" class="sm:col-span-2">
+
+            <mat-label>Address Label</mat-label>
+
+            <input matInput formControlName="label" placeholder="e.g. Home, Office" />
+
+            <mat-error *ngIf="addressForm.get('label')?.hasError('required')">Label is required</mat-error>
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="sm:col-span-2">
+
+            <mat-label>Address Line 1</mat-label>
+
+            <input matInput formControlName="address1" />
+
+            <mat-error *ngIf="addressForm.get('address1')?.hasError('required')">Address Line 1 is required</mat-error>
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="sm:col-span-2">
+
+            <mat-label>Address Line 2 (optional)</mat-label>
+
+            <input matInput formControlName="address2" />
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>City</mat-label>
+
+            <input matInput formControlName="city" />
+
+            <mat-error *ngIf="addressForm.get('city')?.hasError('required')">City is required</mat-error>
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>District</mat-label>
+
+            <input matInput formControlName="district" />
+
+            <mat-error *ngIf="addressForm.get('district')?.hasError('required')">District is required</mat-error>
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>Postal Code</mat-label>
+
+            <input matInput formControlName="postalCode" />
+
+            <mat-error *ngIf="addressForm.get('postalCode')?.hasError('required')">Postal code is required</mat-error>
+
+          </mat-form-field>
+
+          <div class="sm:col-span-2 flex justify-end gap-2 mt-1">
+
+            <button mat-button type="button" (click)="toggleAddForm()">Cancel</button>
+
+            <button mat-flat-button color="primary" type="submit">Save Address</button>
+
+          </div>
+
+        </form>
+
+      </mat-card>
+
+    </div>
+
+    <div>
+
+      <mat-card class="!rounded-2xl !shadow-sm !border !border-gray-100 !p-5 sm:!p-6 lg:sticky lg:top-6">
+
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Order Summary</h2>
+
+        <div class="space-y-2 text-sm">
+
+          <div class="flex justify-between text-gray-600">
+
+            <span>Subtotal ({{ cart().length }} items)</span>
+
+            <span>LKR {{ totals().subtotal.toFixed(2) }}</span>
+
+          </div>
+
+          <div class="flex justify-between text-gray-600">
+
+            <span>Cold Chain Delivery</span>
+
+            <span>LKR {{ totals().deliveryFee.toFixed(2) }}</span>
+
+          </div>
+
+          <div class="flex justify-between text-gray-600">
+
+            <span>Tax</span>
+
+            <span>LKR {{ totals().tax.toFixed(2) }}</span>
+
+          </div>
+
+        </div>
+
+        <div class="border-t border-gray-100 mt-4 pt-4 flex justify-between items-center">
+
+          <span class="font-medium text-gray-900">Total</span>
+
+          <span class="text-xl font-bold text-blue-700">LKR {{ totals().total.toFixed(2) }}</span>
+
+        </div>
+
+        <button mat-flat-button color="primary" class="!w-full !mt-5 !py-2.5" [disabled]="!selectedAddressId()" (click)="continue()">
+
+          Continue to Verification
+
+          <mat-icon class="!text-[18px] !ml-1">arrow_forward</mat-icon>
+
+        </button>
+
+        <p class="flex items-center gap-1 justify-center text-xs text-gray-400 mt-3">
+
+          <mat-icon class="!text-[14px]">lock</mat-icon>
+
+          256-bit HIPAA Compliant Encryption
+
+        </p>
+
+      </mat-card>
+
+    </div>
+
+  </div>
+
+</div>

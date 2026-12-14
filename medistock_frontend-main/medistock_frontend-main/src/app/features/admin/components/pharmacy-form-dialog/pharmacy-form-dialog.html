@@ -1,0 +1,154 @@
+
+<form [formGroup]="form" (ngSubmit)="save()" class="w-full sm:w-[560px] max-w-full">
+
+  <div class="px-6 pt-6 pb-4 flex items-center justify-between border-b border-gray-100">
+
+    <h2 class="text-lg font-semibold text-gray-900">
+      {{ isEdit ? 'Edit Pharmacy' : 'Add New Pharmacy' }}
+    </h2>
+
+    <button mat-icon-button type="button" (click)="cancel()" aria-label="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+
+  </div>
+
+  <div class="px-6 py-4 max-h-[65vh] overflow-y-auto">
+
+    <div *ngIf="serverError()" class="mb-4 px-3 py-2 rounded-lg bg-red-50 text-red-700 text-sm flex items-start gap-2">
+      <mat-icon class="!text-[18px] mt-0.5">error_outline</mat-icon>
+      <span>{{ serverError() }}</span>
+    </div>
+
+    <ng-container *ngIf="!isEdit">
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Pharmacy Owner</mat-label>
+
+        <mat-select formControlName="ownerUserId">
+
+          <mat-option *ngIf="ownersLoading()" disabled>Loading owners…</mat-option>
+
+          <mat-option *ngIf="!ownersLoading() && owners().length === 0" disabled>
+            No pharmacy-owner accounts available
+          </mat-option>
+
+          <mat-option *ngFor="let owner of owners()" [value]="owner.id">
+            {{ owner.first_name }} {{ owner.last_name }} ({{ owner.email }})
+          </mat-option>
+
+        </mat-select>
+
+        <mat-error *ngIf="form.get('ownerUserId')?.hasError('required')">
+          Select the pharmacy owner
+        </mat-error>
+
+      </mat-form-field>
+
+      <p class="text-xs text-gray-400 -mt-2 mb-3">
+        Only users registered with the Pharmacy Owner role appear here. This new pharmacy will start out
+        <span class="font-medium text-amber-600">Pending Verification</span> — use "Verify Pharmacy" afterwards
+        to make it public.
+      </p>
+
+    </ng-container>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Pharmacy Name</mat-label>
+        <input matInput formControlName="pharmacyName" />
+        <mat-error *ngIf="form.get('pharmacyName')?.hasError('required')">Pharmacy name is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Business Email</mat-label>
+        <input matInput type="email" formControlName="businessEmail" />
+        <mat-error *ngIf="form.get('businessEmail')?.hasError('required')">Business email is required</mat-error>
+        <mat-error *ngIf="form.get('businessEmail')?.hasError('email')">Enter a valid email</mat-error>
+      </mat-form-field>
+
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Registration No.</mat-label>
+        <input matInput formControlName="pharmacyRegistrationNo" />
+        <mat-error *ngIf="form.get('pharmacyRegistrationNo')?.hasError('required')">Required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>NMRA License No.</mat-label>
+        <input matInput formControlName="nmraLicenseNumber" />
+        <mat-error *ngIf="form.get('nmraLicenseNumber')?.hasError('required')">Required</mat-error>
+      </mat-form-field>
+
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Business Phone</mat-label>
+      <input matInput formControlName="businessPhone" placeholder="07XXXXXXXX" />
+      <mat-error *ngIf="form.get('businessPhone')?.hasError('required')">Business phone is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <textarea matInput rows="2" formControlName="description"></textarea>
+    </mat-form-field>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Address Line 1</mat-label>
+        <input matInput formControlName="additionalAddressLine1" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Address Line 2</mat-label>
+        <input matInput formControlName="additionalAddressLine2" />
+      </mat-form-field>
+
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4">
+
+      <mat-form-field appearance="outline">
+        <mat-label>City</mat-label>
+        <input matInput formControlName="additionalCity" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>District</mat-label>
+        <input matInput formControlName="additionalDistrict" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Postal Code</mat-label>
+        <input matInput formControlName="additionalPostalCode" />
+      </mat-form-field>
+
+    </div>
+
+    <div class="flex items-center gap-6 mb-2">
+
+      <mat-checkbox formControlName="open24Hours">Open 24 hours</mat-checkbox>
+      <mat-checkbox formControlName="deliveryAvailable">Delivery available</mat-checkbox>
+
+    </div>
+
+  </div>
+
+  <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-2">
+
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+
+    <button mat-flat-button color="primary" type="submit" [disabled]="saving()">
+      <mat-icon *ngIf="saving()" class="!text-[18px] !mr-1 animate-spin">progress_activity</mat-icon>
+      {{ isEdit ? 'Save Changes' : 'Add Pharmacy' }}
+    </button>
+
+  </div>
+
+</form>
